@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="Event" id="{4407f3f0-e8ae-458b-9ff0-e43b98007b19}">
+		<property name="name">
+			<value>vo_round_4</value>
+		</property>
+		<property name="outputFormat">
+			<value>0</value>
+		</property>
+		<relationship name="folder">
+			<destination>{91a6785b-b126-40ea-bb1f-dcf6b90bfe5f}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{0acedb48-c182-41d9-8d2c-89ee15f1386d}</destination>
+		</relationship>
+		<relationship name="masterTrack">
+			<destination>{19e168bf-fa7d-4677-b1b0-08a326187e62}</destination>
+		</relationship>
+		<relationship name="mixerInput">
+			<destination>{b228b521-6a7b-493c-a0d4-5363662912c4}</destination>
+		</relationship>
+		<relationship name="automatableProperties">
+			<destination>{64cb4805-c137-467b-bc96-4b2ca43a6ffe}</destination>
+		</relationship>
+		<relationship name="markerTracks">
+			<destination>{3216ace8-2faa-47c9-ace4-683083299bb4}</destination>
+		</relationship>
+		<relationship name="groupTracks">
+			<destination>{ebe73130-a978-47f5-be23-ebf9b1c8b283}</destination>
+		</relationship>
+		<relationship name="timeline">
+			<destination>{6f4d0337-cbb9-4580-9f0d-d0027f0c6151}</destination>
+		</relationship>
+		<relationship name="banks">
+			<destination>{75945f9b-8150-4d26-826b-c2bced6a52db}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixer" id="{0acedb48-c182-41d9-8d2c-89ee15f1386d}">
+		<relationship name="masterBus">
+			<destination>{3454b46a-6c7e-4b0d-840d-fb76e2b915b3}</destination>
+		</relationship>
+	</object>
+	<object class="MasterTrack" id="{19e168bf-fa7d-4677-b1b0-08a326187e62}">
+		<relationship name="mixerGroup">
+			<destination>{3454b46a-6c7e-4b0d-840d-fb76e2b915b3}</destination>
+		</relationship>
+	</object>
+	<object class="MixerInput" id="{b228b521-6a7b-493c-a0d4-5363662912c4}">
+		<relationship name="effectChain">
+			<destination>{daeddbd5-af81-4062-8009-f55734e91c67}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{891fedb3-2679-431d-8c02-cb0cc8157e2f}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{276f986d-910b-42e9-a8ab-575d48b0d286}</destination>
+		</relationship>
+	</object>
+	<object class="EventAutomatableProperties" id="{64cb4805-c137-467b-bc96-4b2ca43a6ffe}" />
+	<object class="MarkerTrack" id="{3216ace8-2faa-47c9-ace4-683083299bb4}" />
+	<object class="GroupTrack" id="{ebe73130-a978-47f5-be23-ebf9b1c8b283}">
+		<relationship name="modules">
+			<destination>{29a3b1d0-924f-4937-bb97-763c8f6b6058}</destination>
+		</relationship>
+		<relationship name="mixerGroup">
+			<destination>{514c5061-1e10-4b4b-96ec-8fdba80479d8}</destination>
+		</relationship>
+	</object>
+	<object class="Timeline" id="{6f4d0337-cbb9-4580-9f0d-d0027f0c6151}">
+		<relationship name="modules">
+			<destination>{29a3b1d0-924f-4937-bb97-763c8f6b6058}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixerMaster" id="{3454b46a-6c7e-4b0d-840d-fb76e2b915b3}">
+		<relationship name="effectChain">
+			<destination>{c8c2cc84-3a7f-4779-809b-d138ea2b1930}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{47d1c9ea-754d-4876-98c6-924d3528e156}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{0acedb48-c182-41d9-8d2c-89ee15f1386d}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{daeddbd5-af81-4062-8009-f55734e91c67}">
+		<relationship name="effects">
+			<destination>{145dcc65-d322-4dfe-a521-620a3400cb32}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{891fedb3-2679-431d-8c02-cb0cc8157e2f}" />
+	<object class="SingleSound" id="{29a3b1d0-924f-4937-bb97-763c8f6b6058}">
+		<property name="length">
+			<value>1.7072789115646259</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{8d9d254d-7b25-47eb-bcef-369dd5ef7acb}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixerGroup" id="{514c5061-1e10-4b4b-96ec-8fdba80479d8}">
+		<property name="name">
+			<value>Main</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{3ab826f9-6271-40fd-8571-9f4961fb9e82}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{cb562f7a-36d8-4717-a814-e42abe9085cb}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{3454b46a-6c7e-4b0d-840d-fb76e2b915b3}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{c8c2cc84-3a7f-4779-809b-d138ea2b1930}">
+		<relationship name="effects">
+			<destination>{01718ea5-bcf4-43f3-9f08-fd0c781a08d5}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{47d1c9ea-754d-4876-98c6-924d3528e156}" />
+	<object class="MixerBusFader" id="{145dcc65-d322-4dfe-a521-620a3400cb32}" />
+	<object class="MixerBusEffectChain" id="{3ab826f9-6271-40fd-8571-9f4961fb9e82}">
+		<relationship name="effects">
+			<destination>{e4a9ede4-27d4-4f66-af04-bf0c304b5aed}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{cb562f7a-36d8-4717-a814-e42abe9085cb}" />
+	<object class="MixerBusFader" id="{01718ea5-bcf4-43f3-9f08-fd0c781a08d5}" />
+	<object class="MixerBusFader" id="{e4a9ede4-27d4-4f66-af04-bf0c304b5aed}" />
+</objects>

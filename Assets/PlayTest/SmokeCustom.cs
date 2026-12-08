@@ -62,6 +62,7 @@ namespace ShadowWarrior
                 case "audio319": yield return Audio319(); break;
                 case "perf": yield return PerfCheck(); break;
                 case "title": yield return TitleTest(); break;
+                case "guestexit": yield return GuestExitTest(); break;
                 case "training": yield return TrainingTest(); break;
                 case "mastery": yield return MasteryTest(); break;
                 case "audiogen": yield return AudioGenTest(); break;
@@ -249,6 +250,23 @@ namespace ShadowWarrior
             GameInput.Override = null;
         }
         /// <summary>Bản 3.19d: màn đăng nhập + loading - chụp ô đăng nhập (Khách), tạo tài khoản, chụp thanh loading giữa chừng, đo thời gian; mở lại (đã nhớ tài khoản) và chụp.</summary>
+        /// <summary>Settings có nút Exit Game kèm hộp hỏi lại; Esc / đóng thì hộp hỏi đóng trước.</summary>
+        IEnumerator GuestExitTest()
+        {
+            yield return Wait(2f);
+            HomeScreen hs = FindFirstObjectByType<HomeScreen>();
+            var settings = (SettingsPanel)F(hs, "settings");
+            settings.Show(); yield return Wait(0.8f);
+            Shot("guest_03_settings");
+            Call(settings, "OnExit"); yield return Wait(0.8f);
+            var ec = (ConfirmDialog)F(settings, "exitConfirm");
+            R("EXIT confirmOpen=" + ec.IsOpen + " settingsOpen=" + settings.IsOpen);
+            Shot("guest_04_exit_confirm");
+            settings.Hide(); yield return Wait(0.6f);
+            R("EXIT after Esc-like hide confirmOpen=" + ec.IsOpen + " settingsOpen=" + settings.IsOpen);
+            settings.Hide(); yield return Wait(0.6f);
+        }
+
         IEnumerator TitleTest()
         {
             if (Accounts.LoggedIn) Accounts.Logout();

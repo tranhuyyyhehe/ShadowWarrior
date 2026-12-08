@@ -5,7 +5,7 @@ namespace ShadowWarrior
 {
     /// <summary>
     /// Settings: 2 tab.
-    /// General: âm lượng, mã quà, cảnh báo đòn, mù màu, nhân vật ở Home, tốc độ trận, New Game.
+    /// General: âm lượng, mã quà, cảnh báo đòn, mù màu, nhân vật ở Home, tốc độ trận, tài khoản, Exit Game.
     /// Graphics: mức chất lượng (Low / Medium / High đặt sẵn các mục dưới), độ phân giải, toàn màn hình, giới hạn FPS, VSync,
     /// mật độ hiệu ứng, nền chuyển động, rung màn hình, chớp màn hình. Đổi là áp ngay (GameSettings.ApplyGraphics).
     /// </summary>
@@ -40,6 +40,7 @@ namespace ShadowWarrior
             BuildGeneral(general);
             BuildGraphics(graphics);
             root.SetActive(false);
+            exitConfirm = new ConfirmDialog(canvasRoot, homeScreen, "Exit the game?");      // tạo sau bảng Settings nên nằm trên nó
             ShowTab(false);
             UpdateTexts();
         }
@@ -69,9 +70,32 @@ namespace ShadowWarrior
             Button speedBtn = UIKit.ButtonAt(g, "", OnSpeed, new Vector2(1f, 1f), new Vector2(-66f, -695f), new Vector2(440f, 80f), 26);
             speedLabel = speedBtn.GetComponentInChildren<Text>();
             // bỏ New Game, thay bằng tài khoản (Log in / Log out); New Game vẫn còn trong code cho công cụ chơi thử
-            accStatus = UIKit.LabelAt(g, "", 28, TextAnchor.MiddleLeft, Palette.Text, new Vector2(0f, 0f), new Vector2(72f, 60f), new Vector2(480f, 80f));
+            // hàng cuối: trạng thái tài khoản | Log in/Log out | Exit Game
+            accStatus = UIKit.LabelAt(g, "", 26, TextAnchor.MiddleLeft, Palette.Text, new Vector2(0f, 0f), new Vector2(72f, 60f), new Vector2(330f, 90f));
             accStatus.horizontalOverflow = HorizontalWrapMode.Wrap;
-            accButton = UIKit.ButtonAt(g, "Log in", OnAccount, new Vector2(1f, 0f), new Vector2(-66f, 50f), new Vector2(360f, 100f), 40);
+            accButton = UIKit.ButtonAt(g, "Log in", OnAccount, new Vector2(1f, 0f), new Vector2(-336f, 50f), new Vector2(270f, 100f), 36);
+            Button exitBtn = UIKit.ButtonAt(g, "Exit Game", OnExit, new Vector2(1f, 0f), new Vector2(-50f, 50f), new Vector2(270f, 100f), 36);
+            UIKit.Skin(exitBtn, UIStyle.Bp("btn_sell", new Vector4(36f, 0f, 36f, 0f)));
+            Text et = exitBtn.GetComponentInChildren<Text>(); if (et != null) et.color = Color.white;
+        }
+
+        ConfirmDialog exitConfirm;
+
+        void OnExit()
+        {
+            if (exitConfirm != null) exitConfirm.Open(QuitGame);
+            else QuitGame();
+        }
+
+        static void QuitGame()
+        {
+            GameSettings.Save();
+            if (GameManager.I != null) GameManager.I.SaveNow();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         Text accStatus;
@@ -216,6 +240,11 @@ namespace ShadowWarrior
             UpdateTexts();
         }
 
-        public new void Hide() { GameSettings.Save(); base.Hide(); }
+        public new void Hide()
+        {
+            if (exitConfirm != null && exitConfirm.IsOpen) { exitConfirm.Hide(); return; }      // Esc: đóng hộp hỏi thoát trước
+            GameSettings.Save();
+            base.Hide();
+        }
     }
 }

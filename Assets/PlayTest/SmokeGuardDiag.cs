@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿#if UNITY_EDITOR
+using System.Collections;
 using UnityEngine;
 
 namespace ShadowWarrior
@@ -111,3 +112,5 @@ namespace ShadowWarrior
         }
     }
 }
+
+#endif

@@ -36,10 +36,10 @@ sysinfo.txt
 crashlytics-build.properties
 *.log
 
-# FMOD Studio cache and per-user state (banks are copied to Assets/StreamingAssets)
+# FMOD Studio cache and per-user state
+# (FMODProject/Build is kept: the Unity Editor loads banks from there)
 /FMODProject/.cache/
 /FMODProject/.user/
-/FMODProject/Build/
 
 # Not published: report material and art/audio/playtest working folders
 /Docs/

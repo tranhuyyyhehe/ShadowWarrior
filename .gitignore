@@ -1,4 +1,4 @@
-# Unity generated
+﻿# Unity generated
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
@@ -41,6 +41,6 @@ crashlytics-build.properties
 /FMODProject/.user/
 /FMODProject/Build/
 
-# Working folders for art/audio generation (large intermediates)
-/Tools/*
-!/Tools/PlayTest/
+# Not published: report material and art/audio/playtest working folders
+/Docs/
+/Tools/
